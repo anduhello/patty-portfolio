@@ -62,7 +62,7 @@
     border-radius:28px; padding:17px 19px 16px; color:var(--ink);
     background:var(--glass); border:1px solid var(--glass-border);
     backdrop-filter:blur(15px) saturate(1.5); -webkit-backdrop-filter:blur(15px) saturate(1.5);
-    box-shadow:var(--shadow);
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.7);
   }
   .plate h1 { margin:0; font-family:var(--font-round); font-weight:800; font-size:29px; line-height:1.2; letter-spacing:.01em; }
   .plate p { margin:6px 0 0; font-size:14.5px; line-height:1.65; color:var(--muted); }
@@ -103,21 +103,22 @@
   #roles button.active { background:var(--teal); color:#fff; box-shadow:0 4px 0 var(--teal-dark); }
   @media (max-width:1100px) { #roles { top:212px; } }
 
-  /* 右上角小 icon：时段 / 天气 / 留言黑板，无文字，点按切换 */
+  /* 右上角状态药丸：时段 / 天气 / 留言，图标 + 当前状态文字，点按切换 */
   #ambienceIcons {
     position:fixed; top:16px; right:16px; z-index:12; display:flex; gap:8px;
   }
   #ambienceIcons button {
-    appearance:none; cursor:pointer; width:50px; height:50px; border-radius:50%;
-    display:grid; place-items:center; color:var(--teal-dark);
+    appearance:none; cursor:pointer; min-height:46px; padding:8px 15px 8px 12px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:7px; color:var(--teal-dark);
+    font-size:14px; font-weight:900; letter-spacing:.02em; white-space:nowrap;
     background:var(--glass); border:1px solid var(--glass-border);
-    backdrop-filter:blur(12px) saturate(1.4); -webkit-backdrop-filter:blur(12px) saturate(1.4);
-    box-shadow:0 5px 0 rgba(38,66,56,.16),0 14px 28px rgba(38,66,56,.18);
+    backdrop-filter:blur(13px) saturate(1.45); -webkit-backdrop-filter:blur(13px) saturate(1.45);
+    box-shadow:0 5px 0 rgba(38,66,56,.16),0 14px 28px rgba(38,66,56,.18),inset 0 1px 0 rgba(255,255,255,.75);
     transition:transform .15s,background .15s,color .15s;
   }
-  #ambienceIcons button:hover { transform:translateY(-2px) rotate(-3deg); }
+  #ambienceIcons button:hover { transform:translateY(-2px); }
   #ambienceIcons button:active { transform:translateY(2px); box-shadow:0 1px 0 rgba(38,66,56,.18); }
-  #ambienceIcons svg { width:26px; height:26px; display:block; }
+  #ambienceIcons svg { width:22px; height:22px; display:block; flex:none; }
   body.night #ambienceIcons button { color:#ffe9b8; }
   #guestBtn { background:rgba(42,74,62,.82) !important; color:#f2f7ee !important; }
   /* 留言黑板弹窗 */
@@ -360,27 +361,30 @@
 
   #pDemo { margin:0 0 15px; }
   #pDemo:empty { display:none; }
+  /* 落地台 v0.3 自身的蓝白玻璃界面（只属于产品演示区，小屋色调不变） */
   .demo-box {
-    background:rgba(35,64,58,.92); color:#eaf6ef; border:1px solid rgba(255,255,255,.35);
-    border-radius:24px; padding:17px 17px 15px; box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 16px 34px rgba(30,55,46,.25);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:linear-gradient(160deg,rgba(238,246,255,.94),rgba(208,229,250,.9)); color:#1d3550;
+    border:1px solid rgba(255,255,255,.9);
+    border-radius:24px; padding:17px 17px 15px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 16px 34px rgba(43,90,140,.22);
+    backdrop-filter:blur(10px) saturate(1.3); -webkit-backdrop-filter:blur(10px) saturate(1.3);
   }
-  .demo-box h3 { margin:0 0 5px; font-size:16.5px; color:#ffd98a; }
-  .demo-box .demo-sub { margin:0 0 12px; font-size:13px; line-height:1.7; color:#bcd8cb; }
+  .demo-box h3 { margin:0 0 5px; font-size:16.5px; color:#175a9e; }
+  .demo-box .demo-sub { margin:0 0 12px; font-size:13px; line-height:1.7; color:#476b8f; }
   .demo-tabs,.demo-qs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:11px; }
   .demo-tabs button,.demo-qs button {
     appearance:none; cursor:pointer; min-height:46px; padding:10px 14px; border-radius:999px;
     font-size:13.5px; font-weight:800; line-height:1.35; transition:transform .15s;
   }
   .demo-tabs button:hover,.demo-qs button:hover { transform:translateY(-2px); }
-  .demo-tabs button { background:rgba(255,255,255,.14); color:#eaf6ef; border:1px solid rgba(255,255,255,.3); }
-  .demo-tabs button.active { background:var(--sunny); color:#6b4a12; border-color:#ffe1a0; box-shadow:0 4px 0 #c99a35; }
-  .demo-qs button { background:rgba(255,253,247,.94); color:#31584b; border:1px solid rgba(255,255,255,.9); text-align:left; box-shadow:0 4px 0 rgba(0,0,0,.18); }
-  .demo-out { background:rgba(255,253,247,.96); color:#2c4238; border-radius:18px; padding:14px 16px; font-size:14.5px; line-height:1.82; min-height:104px; }
+  .demo-tabs button { background:rgba(255,255,255,.62); color:#2c5a86; border:1px solid rgba(255,255,255,.95); box-shadow:0 3px 0 rgba(70,120,170,.22); }
+  .demo-tabs button.active { background:linear-gradient(160deg,#3f8fd2,#2470b8); color:#fff; border-color:#bcdcf7; box-shadow:0 4px 0 #185a94; }
+  .demo-qs button { background:rgba(255,255,255,.92); color:#24507c; border:1px solid rgba(255,255,255,.95); text-align:left; box-shadow:0 4px 0 rgba(70,120,170,.28); }
+  .demo-out { background:rgba(255,255,255,.82); color:#24425f; border:1px solid rgba(255,255,255,.95); border-radius:18px; padding:14px 16px; font-size:14.5px; line-height:1.82; min-height:104px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9); }
   .demo-out .steps { margin:0 0 9px; padding:0; list-style:none; }
   .demo-out .steps li { padding:3px 0 3px 23px; position:relative; }
-  .demo-out .steps li::before { content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:900; }
-  .demo-out .cite { color:#7a6a4d; font-size:13px; }
+  .demo-out .steps li::before { content:"✓"; position:absolute; left:0; color:#2470b8; font-weight:900; }
+  .demo-out .cite { color:#5d7d9c; font-size:13px; }
   .demo-out .verdict { font-weight:900; color:var(--coral-dark); }
 
   /* 相关作品跳转 / 样片与照片位 */
@@ -500,8 +504,8 @@
     .plate p { font-size:13.5px; line-height:1.6; }
     .plate .proof li { font-size:11.5px; padding:4px 8px; }
     .plate .cta button { flex:1; min-height:48px; }
-    #ambienceIcons { top:auto; right:10px; z-index:13; bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 216px); flex-direction:column; }
-    #ambienceIcons button { width:46px; height:46px; }
+    #ambienceIcons { top:auto; right:10px; z-index:13; bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 222px); flex-direction:column; align-items:flex-end; }
+    #ambienceIcons button { min-height:44px; padding:7px 13px 7px 11px; font-size:13.5px; }
     body.panel-open #ambienceIcons { display:none; }
     #guestList { grid-template-columns:1fr; }
     #guestScroll { padding:18px 16px 14px; border-width:7px; }
@@ -681,14 +685,17 @@ var MEDIA_SLOTS = {
 };
 /* label: 书桌视角下浮现在物品上方的热点标签位置；cam/tgt: 点开时的镜头 */
 var EXHIBITS = [
-  { id:"platform", chip:"主机 · 落地台", label:"落地台 ★", tag:"独立开发 · AI 交付平台（原型）", title:"落地台 Landbase",
-    sub:"面向 AI 应用实施人员的交付平台",
+  { id:"platform", chip:"主机 · 落地台", label:"落地台 ★", tag:"独立开发 · AI 交付平台 v0.3（原型）", title:"落地台 Landbase",
+    sub:"面向 AI 应用实施人员的交付平台 · v0.3 蓝白玻璃界面",
     hook:"串联需求调研、知识库建设、应用编排、效果评测与最终交付，每次配置调整都有可追溯的测试结果。",
     body:"独立开发；职责分离、单仓全栈、统一部署的模块化单体架构。下方可点选模块与示例问题，走一遍完整流程。",
     list:["【前端】React / TypeScript / Tailwind CSS；React Flow 工作流画布（节点连线、应用编排）",
           "【后端与数据】Next.js Route Handlers / Node.js（API、权限校验、业务逻辑）；SQLite + Drizzle ORM 持久化",
           "【AI 检索与模型】FTS5 + 向量余弦相似度混合检索（排序、引用）；OpenAI 兼容协议 + SSE 流式回答、失败降级；Python 解析 PDF / DOCX",
-          "【已实现】文档分块、混合检索、工作流执行、模型适配、评测模块",
+          "【v0.3 界面】蓝白配色、玻璃质感、分组侧边栏，适配手机屏幕",
+          "【实施进度】六个可交互的实施节点，串起调研、知识库、编排、调试、评测与发布交付",
+          "【应用管理】展示发布状态，快捷进入调试与评测",
+          "【评测中心】产品界面展示通过率趋势、检索命中率、引用覆盖率与转人工统计",
           "【解决的问题】企业知识库问答中的型号串扰、回答溯源与效果验收"],
     links:[],
     note:"原型 / 本地演示阶段，尚未商业化部署；下方演示数据为虚构示例，面试可现场讲解架构与评测流程。",
@@ -800,7 +807,7 @@ var RESUMES = {
       "【技术栈】RAG 知识库（分块 / 混合检索 / Rerank / 防幻觉 / 评测集）、Dify 编排、Agent 工作流、Prompt 设计；React / Next.js / TypeScript、Docker；需求沟通、培训交接、SOP 文档、现场支持",
       "【工作经历】2025.12 – 2026.08 张家港玖宏信息科技公司 · IT 技术支持（9 个月）：企业 AI 平台培训与交付、外贸独立站建站与运营、产品素材拍摄（含自学无人机航拍）、企业宣传片、AI 辅助官网建设、客户需求沟通与现场支持",
       "【项目】重工设备 RAG 问答助手：混合检索 + Rerank（Top K = 4）、引用标注、资料外转人工；20 题评测 20/20，引用 17/17，转人工 3/3",
-      "【项目】落地台 Landbase（独立开发，原型 / 本地演示）：面向 AI 应用实施人员的交付平台；Next.js / TypeScript 单仓全栈，React Flow 编排，SQLite + Drizzle，FTS5 + 向量混合检索；实现文档分块、工作流执行、模型适配与评测，解决型号串扰、回答溯源与效果验收",
+      "【项目】落地台 Landbase（独立开发，原型 / 本地演示）：面向 AI 应用实施人员的交付平台；Next.js / TypeScript 单仓全栈，React Flow 编排，SQLite + Drizzle，FTS5 + 向量混合检索；v0.3 为蓝白玻璃界面：六个可交互实施节点、应用发布状态、评测中心（通过率趋势 / 检索命中率 / 引用覆盖率 / 转人工统计），并适配移动端；解决型号串扰、回答溯源与效果验收",
       "【项目】Pocket Soil（Karakeep 二次开发）：多平台导入、AI 标签、多用户隔离、点数计费与失败退款、今日漫游（8 个后端测试）；移除上游非核心代码逾 7 万行",
       "【教育经历】2020.09 – 2024.07 济南大学网络工程本科；宣传部部长、运营校公众号，校新闻部撰稿（校报 / 校公众号）",
       "【个人优势与技能】独立运营公众号 1 年：2 万粉丝、商务合作 40+；CET-4、高中教师资格证、普通话二甲、C1 驾照"
@@ -817,7 +824,7 @@ var RESUMES = {
       "【技术栈】需求拆解、信息架构、Agent 工作流、RAG、Prompt 与评测、计费与权限设计；React / Next.js / TypeScript，可独立完成 Demo 并评估成本",
       "【工作经历】2025.12 – 2026.08 张家港玖宏信息科技公司（9 个月）：企业 AI 平台培训交接、一线反馈整理、外贸独立站建站与运营、素材拍摄与宣传片、AI 辅助官网建设",
       "【项目】Pocket Soil：产品定义与信息架构、AI 标签与人工修正、多用户隔离、点数计费与失败退款、今日漫游（8 个后端测试）",
-      "【项目】落地台 Landbase（独立开发，原型 / 本地演示）：为实施人员设计的交付平台，串联需求调研、知识库建设、应用编排、效果评测与交付；模块化单体架构（React / Next.js / SQLite），每次配置调整都有可追溯的测试结果",
+      "【项目】落地台 Landbase（独立开发，原型 / 本地演示）：为实施人员设计的交付平台，串联需求调研、知识库建设、应用编排、效果评测与交付；模块化单体架构（React / Next.js / SQLite）；v0.3 蓝白玻璃界面含六个可交互实施节点、应用管理与评测中心（通过率趋势 / 检索命中率 / 引用覆盖率 / 转人工统计），适配移动端",
       "【项目】WordFlow 词流（Token 计费、用户隔离、管理员后台）；心の番卡密总站（发卡授权、运营后台、6 个内容站统一运营）",
       "【方法】评测集先行：20 题评测定位「型号参数串扰」，修复后复测 20/20；引用标注与资料外转人工",
       "【教育经历】2020.09 – 2024.07 济南大学网络工程本科；宣传部部长、运营校公众号，校新闻部撰稿",
@@ -870,12 +877,13 @@ var scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9cde6);
 scene.fog = new THREE.Fog(0xa9cde6, 38, 95);
 
-var camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 240);
+/* 窄一点的焦距压掉透视变形，默认机位更接近等距海报；机位同步拉远保持构图 */
+var camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 240);
 var isMobile = window.innerWidth < 640;
-if (isMobile) { camera.fov = 50; camera.updateProjectionMatrix(); }
+if (isMobile) { camera.fov = 46; camera.updateProjectionMatrix(); }
 /* 房间视角：等距海报角度（方位角约 38°、俯角约 29°），看清无顶小屋全貌；
    移动端拉远并抬高，让整间屋子落在标题卡与底部按钮之间 */
-var HOME_POS = isMobile ? new THREE.Vector3(10.7, 13.3, 15.5) : new THREE.Vector3(9.4, 9.4, 11.5);
+var HOME_POS = isMobile ? new THREE.Vector3(11.8, 14.6, 17.1) : new THREE.Vector3(10.5, 10.4, 12.9);
 var HOME_TGT = isMobile ? new THREE.Vector3(-0.3, 0.5, -0.9) : new THREE.Vector3(-0.3, 0.65, -0.95);
 /* 书桌视角：高角度俯视 L 型转角桌，带一点斜角（方位角约 14°、俯角约 44°），椅背在画面下方 */
 var DESK_POS = isMobile ? new THREE.Vector3(0.8, 8.3, 4.0) : new THREE.Vector3(1.05, 6.7, 2.85);
@@ -892,7 +900,7 @@ controls.zoomSpeed = 0.75;
 controls.enablePan = true;
 controls.screenSpacePanning = true;
 controls.minDistance = 1.6;  /* 不钻进物件内部（展品特写机位都在此之外） */
-controls.maxDistance = 26;   /* 拉远也仍是海报构图，不把小屋缩成远景 */
+controls.maxDistance = 30;   /* 拉远也仍是海报构图，不把小屋缩成远景 */
 /* 俯仰限制：最陡不贴到正上方（避免万向节式的别扭角度），
    最低保持约 9° 俯角——镜头永远在屋檐之上，模型底座底面不可见 */
 controls.minPolarAngle = 0.32;
@@ -904,7 +912,7 @@ controls.mouseButtons = {
 };
 controls.update();
 
-var hemi = new THREE.HemisphereLight(0xdcecf2, 0x8a6a4a, 0.9);
+var hemi = new THREE.HemisphereLight(0xe6eef0, 0x9a7450, 0.9); /* 地面反弹偏暖，像光在木地板上漫射过 */
 scene.add(hemi);
 var sun = new THREE.DirectionalLight(0xffe3b3, 2.6);
 sun.position.set(13, 19, 10);
@@ -912,9 +920,9 @@ sun.castShadow = true;
 sun.shadow.mapSize.set(isMobile ? 1024 : 2048, isMobile ? 1024 : 2048);
 sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
 sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
-sun.shadow.camera.far = 58; sun.shadow.bias = -0.0006;
+sun.shadow.camera.far = 58; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025; sun.shadow.radius = 4;
 scene.add(sun);
-var fill = new THREE.DirectionalLight(0xd8e2e8, 0.5); /* 补光去一点蓝，墙面明暗过渡更暖更柔 */
+var fill = new THREE.DirectionalLight(0xe9e0cd, 0.5); /* 补光带一点暖，墙面明暗过渡更柔 */
 fill.position.set(-10, 9, 12);
 scene.add(fill);
 var lampLight = new THREE.PointLight(0xffb45e, 0, 8, 1.6);
@@ -1889,10 +1897,10 @@ var M = {
   brass: std(0xc99a55, 0.38, 0.55),
   cream: std(0xf3e7d3, 0.9),
   paper: std(0xfdf8ec, 0.95),
-  leaf: std(0x4e7d44, 0.9),
-  leafDark: std(0x3a6338, 0.9),
+  leaf: std(0x5c8a50, 0.92),
+  leafDark: std(0x466f46, 0.92),
   trunk: std(0x6b4a2e, 0.95),
-  grass: std(0xffffff, 1, 0, grassTex),
+  grass: std(0xe3ead6, 1, 0, grassTex), /* 草地压一点饱和，屋内暖木才是主角 */
   stone: std(0xffffff, 0.95, 0, stoneTex, stoneTex, 0.2),
   fabric: std(0xffffff, 0.98, 0, fabricTex, weaveBump, 0.1),
   fabricRed: std(0xffffff, 0.98, 0, blanketTex, weaveBump, 0.1),
@@ -2130,7 +2138,7 @@ function tree(x, z, scale, pine) {
 }
 [[-10, -8, 1.5, 1], [-7.5, -11, 1.8, 1], [-3, -12.5, 1.4, 0], [2.5, -12, 1.9, 1],
  [7, -11, 1.5, 0], [10.5, -7.5, 1.7, 1], [-11, -2, 1.6, 0], [11.5, -1, 1.4, 1],
- [-10.5, 5, 1.2, 1], [11, 5.5, 1.45, 0], [-14, -13, 2.2, 1], [14.5, -12, 2.1, 1],
+ [-12.2, 5.5, 1.05, 1], [12.6, 6, 1.2, 0], [-14, -13, 2.2, 1], [14.5, -12, 2.1, 1],
  [0, -16, 2.3, 1], [-16, 2, 2.0, 0], [16.5, 3, 2.2, 1]
 ].forEach(function (t) { tree(t[0], t[1], t[2], t[3]); });
 [[-30, -40, 15], [4, -46, 19], [34, -38, 14]].forEach(function (mtn) {
@@ -3379,6 +3387,107 @@ register(pack, "__pack", null);
 register(deskClock, "__deskclock", null);
 register(rug, "__rug", null);
 
+
+/* ============ 烘焙感收尾：接触阴影 + 暖光池 + 生活道具 ============ */
+/* 家具脚下一层柔和的假 AO，实时影子之外再压一层，像渲染图里烘焙好的接触阴影 */
+var contactTex = (function () {
+  var c = document.createElement("canvas"); c.width = c.height = 128;
+  var ctx = c.getContext("2d");
+  var g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+  g.addColorStop(0, "rgba(43,28,16,.85)");
+  g.addColorStop(0.55, "rgba(43,28,16,.42)");
+  g.addColorStop(1, "rgba(43,28,16,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+  var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+function contactShadow(x, z, w, d, opacity, y) {
+  var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+    new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity: opacity, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(x, y == null ? FY + 0.008 : y, z);
+  m.renderOrder = 1;
+  cabin.add(m);
+  return m;
+}
+contactShadow(-0.65, -3.5, 7.6, 2.1, 0.2);        /* 书桌一整排 */
+contactShadow(2.2, -1.9, 1.7, 2.4, 0.18);         /* 转角翼 */
+contactShadow(-0.3, -1.95, 1.15, 1.15, 0.26);     /* 办公椅 */
+contactShadow(-5.5, -0.6, 1.1, 3.1, 0.24);        /* 书架 */
+contactShadow(4.35, -1.15, 1.85, 1.7, 0.26);      /* 扶手椅 */
+contactShadow(4.35, -2.4, 1.7, 1.3, 0.2);         /* 边几 + 落地灯 */
+contactShadow(-5.08, 4.22, 1.55, 1.55, 0.26);     /* 大盆栽 */
+contactShadow(-4.32, 3.66, 0.85, 0.85, 0.24);     /* 浇水壶 */
+contactShadow(5.3, 2.6, 1.6, 1.4, 0.26);          /* 木箱 */
+contactShadow(5.42, 3.72, 0.85, 0.85, 0.24);      /* 伞架 */
+contactShadow(3.6, 4.02, 2.4, 1.05, 0.2);         /* 玄关凳 + 门垫 */
+contactShadow(-0.95, 1.68, 1.15, 1.15, 0.22, RUG_Y + 0.006); /* 地毯上坐垫 */
+contactShadow(-1.28, 0.52, 0.85, 0.7, 0.2, RUG_Y + 0.006);   /* 地毯边书堆 */
+/* 左墙串灯在地板上留一池暖光（加色柔边面，白天淡、阴雨更淡，入夜交给灯光光晕） */
+var sunPatchMat = new THREE.MeshBasicMaterial({
+  map: contactTex, color: 0xffbe78, transparent: true, opacity: 0.15,
+  depthWrite: false, blending: THREE.AdditiveBlending
+});
+var sunPatch = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 5.2), sunPatchMat);
+sunPatch.rotation.set(-Math.PI / 2, 0, 0.1);
+sunPatch.position.set(-4.45, FY + 0.012, 0.55);
+sunPatch.renderOrder = 2;
+cabin.add(sunPatch);
+/* 地毯上的下午茶盘：托盘 + 两只杯子 + 摊开的书，坐在坐垫边伸手就够得着 */
+(function teaTray() {
+  var g = new THREE.Group(); g.position.set(1.2, RUG_Y, 1.5); g.rotation.y = -0.28; cabin.add(g);
+  box(g, 0.78, 0.045, 0.52, 0, 0.023, 0, std(0x9c7147, 0.85, 0, darkWoodTex));
+  box(g, 0.78, 0.05, 0.035, 0, 0.055, -0.245, M.beam);
+  box(g, 0.78, 0.05, 0.035, 0, 0.055, 0.245, M.beam);
+  [[-0.24, -0.12, 0xf26d5b], [-0.24, 0.13, 0x7fc8c0]].forEach(function (cp) {
+    cyl(g, 0.085, 0.085, 0.014, cp[0], 0.053, cp[1], M.cream, 18).castShadow = false;
+    cyl(g, 0.058, 0.045, 0.07, cp[0], 0.095, cp[1], std(cp[2], 0.4), 16);
+    cyl(g, 0.05, 0.05, 0.01, cp[0], 0.126, cp[1], std(0x8a5a34, 0.45), 16).castShadow = false;
+  });
+  var bkL = box(g, 0.24, 0.018, 0.34, 0.13, 0.06, 0, M.paper); bkL.rotation.z = 0.06;
+  var bkR = box(g, 0.24, 0.018, 0.34, 0.36, 0.06, 0, M.paper); bkR.rotation.z = -0.06;
+  box(g, 0.5, 0.012, 0.36, 0.245, 0.048, 0, std(0x3e5f7a, 0.9)).castShadow = false;
+  contactShadow(1.2, 1.5, 1.15, 0.85, 0.2, RUG_Y + 0.006);
+})();
+/* 前墙边毛线篮：编织篮 + 三团毛线 + 棒针，挨着大盆栽不挡路 */
+(function yarnBasket() {
+  var g = new THREE.Group(); g.position.set(-3.5, FY, 4.08); cabin.add(g);
+  cyl(g, 0.34, 0.27, 0.42, 0, 0.21, 0, std(0xc9a86a, 0.95, 0, null, weaveBump, 0.22), 18);
+  cyl(g, 0.355, 0.355, 0.05, 0, 0.42, 0, std(0xb8935a, 0.95, 0, null, weaveBump, 0.22), 18);
+  [[-0.13, 0.47, 0.05, 0xe8a0a8], [0.14, 0.47, -0.06, 0x9fc8b8], [0.0, 0.56, 0.1, 0xf2d06b]].forEach(function (yb) {
+    var ball = sph(g, 0.145, yb[0], yb[1], yb[2], std(yb[3], 0.98, 0, null, weaveBump, 0.15), 0.92);
+    ball.castShadow = false;
+  });
+  [[0.1, 0.32], [0.18, 0.42]].forEach(function (nd) {
+    var needle = cyl(g, 0.011, 0.011, 0.62, nd[0], 0.62, -0.02, M.brass, 6);
+    needle.rotation.z = nd[1]; needle.castShadow = false;
+    sph(g, 0.028, nd[0] - Math.sin(nd[1]) * 0.31, 0.62 + Math.cos(nd[1]) * 0.31, -0.02, std(0xf26d5b, 0.5)).castShadow = false;
+  });
+  contactShadow(-3.5, 4.08, 0.95, 0.95, 0.24);
+})();
+/* 屋外小径与花丛：门前石板路、底座边灌木与小花、墙角蘑菇，海报式前景 */
+(function garden() {
+  [[4.56, 5.75, 0.46], [4.28, 6.7, 0.52], [4.62, 7.7, 0.58], [4.3, 8.8, 0.64]].forEach(function (st) {
+    var stone = cyl(outside, st[2], st[2] * 1.06, 0.13, st[0], -0.485, st[1], M.stone, 18);
+    stone.scale.z = 0.78; stone.castShadow = false;
+  });
+  [[-7.3, 3.4, 0.62], [7.4, 2.4, 0.72], [-7.1, -3.2, 0.8], [7.3, -3.9, 0.66], [-6.9, 0.4, 0.5], [7.0, 4.6, 0.55]].forEach(function (bu, bi) {
+    var bush = sph(outside, bu[2], bu[0], -0.54 + bu[2] * 0.62, bu[1], bi % 2 ? M.leafDark : M.leaf, 0.72);
+    bush.castShadow = false;
+    for (var fl = 0; fl < 7; fl++) {
+      var a = fl * 2.4 + bi;
+      var dot = sph(outside, 0.055, bu[0] + Math.cos(a) * bu[2] * 0.82,
+        -0.54 + bu[2] * 0.62 + Math.sin(fl * 1.7) * bu[2] * 0.34, bu[1] + Math.sin(a) * bu[2] * 0.82,
+        std([0xffb3c2, 0xffd98a, 0xffffff][fl % 3], 0.8));
+      dot.castShadow = false;
+    }
+  });
+  [[-6.85, 4.95, 1], [-6.45, 5.25, 0.65]].forEach(function (mu) {
+    cyl(outside, 0.07 * mu[2], 0.09 * mu[2], 0.22 * mu[2], mu[0], -0.54 + 0.11 * mu[2], mu[1], M.cream, 10).castShadow = false;
+    var cap = sph(outside, 0.17 * mu[2], mu[0], -0.54 + 0.24 * mu[2], mu[1], std(0xd96a5a, 0.75), 0.55);
+    cap.castShadow = false;
+  });
+})();
+
 /* ---- 粒子：爱心 / 星星 / 音符 / 水滴 / 闪光 ---- */
 function particleTex(kind) {
   var c = document.createElement("canvas"); c.width = c.height = 96;
@@ -3944,9 +4053,11 @@ var EXHIBIT_ICONS = {
 
 /* 落地台可交互原型：模块页签 + 示例问题走一遍工作流（虚构示例资料） */
 var DEMO_MODULES = {
+  nodes: { t:"实施节点", d:"v0.3 的实施进度由六个可交互节点串起：需求调研 → 知识库建设 → 应用编排 → 调试 → 评测 → 发布交付，每一步的状态都看得见、点得开。" },
+  apps: { t:"应用管理", d:"应用列表展示发布状态，可从列表快捷进入调试与评测，不用在模块之间来回找入口。" },
+  eval: { t:"评测中心", d:"产品界面里展示通过率趋势、检索命中率、引用覆盖率与转人工统计；评测集先行，参数 / 条款 / 售后 / 资料外四类题分别计，每次配置调整都留可追溯的测试结果。" },
   kb: { t:"知识库", d:"Python 解析 PDF / DOCX → 文档分块（参数带型号前缀）→ FTS5 + 向量余弦相似度混合检索 → 引用标注，回答可溯源。" },
   flow: { t:"工作流", d:"React Flow 画布编排：意图路由 → 知识检索 → 模型生成 → 型号核对 → 资料外转人工；节点连线即执行顺序。" },
-  eval: { t:"评测", d:"评测集先行：参数 / 条款 / 售后 / 资料外四类题，引用率与转人工率单独计；每次配置调整都留可追溯的测试结果。" },
   model: { t:"模型适配", d:"OpenAI 兼容协议接入不同模型，SSE 流式回答，调用失败自动降级；后端 Next.js Route Handlers 统一校验权限与业务逻辑。" }
 };
 var DEMO_QS = [
@@ -3962,8 +4073,8 @@ var DEMO_QS = [
 ];
 function buildPlatformDemo(el) {
   el.innerHTML =
-    '<div class="demo-box"><h3>落地台原型 · 点一点试试</h3>' +
-    '<p class="demo-sub">下方为虚构示例资料，走一遍知识库问答的完整流程；平台为本地演示，未商业化部署。</p>' +
+    '<div class="demo-box"><h3>落地台 v0.3 · 点一点试试</h3>' +
+    '<p class="demo-sub">蓝白玻璃界面、分组侧边栏；下方示例问题为虚构演示资料，评测趋势等为产品自身界面的统计口径。平台为本地演示，未商业化部署。</p>' +
     '<div class="demo-tabs" role="tablist"></div>' +
     '<div class="demo-qs"></div>' +
     '<div class="demo-out" aria-live="polite"></div></div>';
@@ -3996,7 +4107,7 @@ function buildPlatformDemo(el) {
     });
     qs.appendChild(b);
   });
-  showModule("kb");
+  showModule("nodes");
 }
 function buildMediaSlots(el, slots, caption) {
   /* 毛毡板拼贴：照片斜贴边角，板面预留高度，文字在板外不被遮 */
@@ -4205,13 +4316,14 @@ function periodIcon(name) {
 function updateHint() {
   var pb = document.getElementById("periodBtn");
   var wb = document.getElementById("weatherBtn");
-  pb.innerHTML = periodIcon(ambience.period.name);
+  pb.innerHTML = periodIcon(ambience.period.name) + "<span>" + ambience.period.name + "</span>";
   pb.title = "时段：" + ambience.period.name + "（点一下换时段）";
   pb.setAttribute("aria-label", pb.title);
-  wb.innerHTML = ICONS[{ sunny: "suncloud", cloudy: "cloud", rain: "rain", snow: "snow" }[ambience.weather]];
+  wb.innerHTML = ICONS[{ sunny: "suncloud", cloudy: "cloud", rain: "rain", snow: "snow" }[ambience.weather]] +
+    "<span>" + WEATHERS[ambience.weather].name + "天</span>";
   wb.title = "天气：" + WEATHERS[ambience.weather].name + "（点一下换天气）";
   wb.setAttribute("aria-label", wb.title);
-  document.getElementById("guestBtn").innerHTML = ICONS.board;
+  document.getElementById("guestBtn").innerHTML = ICONS.board + "<span>留言</span>";
 }
 function setWeather(w) {
   ambience.weather = w;
@@ -4345,7 +4457,8 @@ function applyNight(m) {
     var wb2 = (1.12 - m * 0.62) * (0.72 + w.sunK * 0.28);
     window.__win2Mat.color.setRGB(wb2 * (1 - m * 0.25), wb2 * (1 - m * 0.12), wb2);
   }
-  renderer.toneMappingExposure = 1.12 - m * 0.12 - w.skyGrey * 0.05;
+  renderer.toneMappingExposure = 1.14 - m * 0.12 - w.skyGrey * 0.05;
+  if (typeof sunPatchMat !== "undefined" && sunPatchMat) sunPatchMat.opacity = 0.15 * (1 - m) * (0.35 + 0.65 * w.sunK);
 }
 function initAmbience() {
   var now = new Date();
@@ -4576,7 +4689,7 @@ var DIALOGUE = {
   ],
   works: [
     "最想让你看的是双屏上的 RAG 助手：20 题评测 20/20，答不了就转人工，不编造。",
-    "旁边的主机是落地台，我独立开发的 AI 交付平台，把需求调研、知识库、编排、评测和交付串成了一条链。",
+    "旁边的主机是落地台 v0.3，我独立开发的 AI 交付平台，蓝白玻璃界面，把需求调研、知识库、编排、评测和交付串成了一条链。",
     "笔记本是 Pocket Soil，游戏机是心の番卡密总站——点书桌上的标签都能打开细看。"
   ],
   story: [
