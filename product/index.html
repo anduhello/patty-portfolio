@@ -103,7 +103,7 @@
   #roles button.active { background:var(--teal); color:#fff; box-shadow:0 4px 0 var(--teal-dark); }
   @media (max-width:1100px) { #roles { top:212px; } }
 
-  /* 右上角状态药丸：时段 / 天气 / 留言，图标 + 当前状态文字，点按切换 */
+  /* 右上角状态药丸：时段 / 天气，图标 + 当前状态文字，点按切换 */
   #ambienceIcons {
     position:fixed; top:16px; right:16px; z-index:12; display:flex; gap:8px;
   }
@@ -120,59 +120,6 @@
   #ambienceIcons button:active { transform:translateY(2px); box-shadow:0 1px 0 rgba(38,66,56,.18); }
   #ambienceIcons svg { width:22px; height:22px; display:block; flex:none; }
   body.night #ambienceIcons button { color:#ffe9b8; }
-  #guestBtn { background:rgba(42,74,62,.82) !important; color:#f2f7ee !important; }
-  /* 留言黑板弹窗 */
-  #guestbook {
-    position:fixed; z-index:45; left:50%; top:50%; transform:translate(-50%,-46%) scale(.97);
-    width:min(560px,calc(100vw - 24px)); max-height:min(86vh,760px); display:none; opacity:0;
-    transition:opacity .25s,transform .25s cubic-bezier(.2,1.3,.35,1);
-  }
-  #guestbook.open { display:block; opacity:1; transform:translate(-50%,-50%) scale(1); }
-  #guestScroll {
-    max-height:min(86vh,760px); overflow-y:auto; overscroll-behavior:contain;
-    background:linear-gradient(160deg,rgba(38,70,58,.94),rgba(28,54,46,.96)); color:#eef6ef;
-    border:10px solid #7a5636; border-radius:26px; padding:22px 22px 18px;
-    box-shadow:0 30px 70px rgba(10,24,18,.45),inset 0 0 60px rgba(0,0,0,.25);
-    scrollbar-width:thin;
-  }
-  #guestbook h2 { margin:0 44px 4px 0; font-family:var(--font-round); font-size:27px; }
-  #guestbook .guest-sub { margin:0 0 16px; font-size:14px; line-height:1.65; color:#c4dccf; }
-  #guestClose {
-    position:absolute; z-index:3; top:12px; right:12px; width:44px; height:44px; border-radius:50%;
-    appearance:none; cursor:pointer; border:1px solid rgba(255,255,255,.45);
-    background:rgba(255,255,255,.14); color:#fff; font-size:20px; font-weight:900;
-  }
-  #guestList { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 18px; }
-  .guest-note {
-    border-radius:6px 6px 16px 6px; padding:13px 14px 11px; color:#3a3428;
-    font-size:14.5px; line-height:1.65; box-shadow:0 10px 20px rgba(0,0,0,.28);
-    overflow-wrap:anywhere; white-space:pre-wrap;
-  }
-  .guest-note b { display:block; font-size:13px; margin-bottom:3px; color:#6b4a12; }
-  .guest-note:nth-child(4n+1) { background:#fdf0b8; transform:rotate(-1.6deg); }
-  .guest-note:nth-child(4n+2) { background:#ffd9e0; transform:rotate(1.3deg); }
-  .guest-note:nth-child(4n+3) { background:#cdeeda; transform:rotate(-1deg); }
-  .guest-note:nth-child(4n) { background:#d3e6f5; transform:rotate(1.8deg); }
-  #guestForm { display:grid; gap:9px; }
-  #guestForm input, #guestForm textarea {
-    font:inherit; font-size:15px; color:#263b32; background:rgba(255,253,247,.96);
-    border:1px solid rgba(255,255,255,.7); border-radius:16px; padding:12px 14px; width:100%;
-  }
-  #guestForm textarea { min-height:78px; resize:vertical; }
-  #guestForm .guest-row { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
-  #guestSubmit {
-    appearance:none; cursor:pointer; min-height:48px; padding:11px 20px; border-radius:999px;
-    border:1px solid #ff9a89; background:var(--coral); color:#fff; font-size:15px; font-weight:900;
-    box-shadow:0 5px 0 var(--coral-dark);
-  }
-  #guestSubmit:active { transform:translateY(3px); box-shadow:0 1px 0 var(--coral-dark); }
-  #guestChalkBtn {
-    appearance:none; cursor:pointer; min-height:48px; padding:11px 16px; border-radius:999px;
-    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.13); color:#eef6ef;
-    font-size:14px; font-weight:800;
-  }
-  #guestForm .guest-scope { font-size:12.5px; color:#a9c6b6; margin:0; }
-
   #labels { position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; }
   .hot-label {
     position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer;
@@ -625,28 +572,10 @@ try{var el=document.documentElement;var p=el.requestFullscreen&&el.requestFullsc
     <button id="downloadResumeBtn" type="button">⬇ 下载 PDF 简历</button>
   </div>
 </header>
-<div id="ambienceIcons" aria-label="小屋时段、天气与留言">
+<div id="ambienceIcons" aria-label="小屋时段与天气">
   <button id="periodBtn" type="button" aria-label="切换小屋时段" title="时段"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg></button>
   <button id="weatherBtn" type="button" aria-label="切换小屋天气" title="天气"></button>
-  <button id="guestBtn" type="button" aria-label="打开留言黑板" title="留言黑板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 20h10M12 17v3M7.5 8.5h6M7.5 12h9"/></svg></button>
 </div>
-<section id="guestbook" aria-label="留言黑板">
-  <button id="guestClose" type="button" aria-label="关闭留言黑板">×</button>
-  <div id="guestScroll">
-    <h2>留言黑板</h2>
-    <p class="guest-sub">逛到这里啦，留句话再走吧。写好的留言会贴到左墙的黑板上，本次打开期间可见。</p>
-    <div id="guestList" aria-live="polite"></div>
-    <form id="guestForm">
-      <input id="guestName" maxlength="16" placeholder="你的名字（不填就是一位访客）" autocomplete="name">
-      <textarea id="guestMsg" maxlength="120" placeholder="写点什么……（最多 120 字）" required></textarea>
-      <div class="guest-row">
-        <button id="guestSubmit" type="submit">贴到黑板上</button>
-        <button id="guestChalkBtn" type="button">黑板换幅粉笔画</button>
-      </div>
-      <p class="guest-scope">留言先留在这块黑板上，本次打开期间可见。</p>
-    </form>
-  </div>
-</section>
 <div id="tooltip"></div>
 
 <aside id="panel" aria-live="polite">
@@ -943,11 +872,14 @@ var MEDIA_SLOTS = {
 };
 /* label: 书桌视角下浮现在物品上方的热点标签位置；cam/tgt: 点开时的镜头 */
 var EXHIBITS = [
-  { id:"platform", chip:"主机 · AI应用交付台", label:"AI应用交付台 ★", tag:"独立开发 · AI 交付平台 v0.3.0", title:"AI应用交付台 Landbase",
-    sub:"面向 AI 应用实施人员的交付平台 · v0.3.0 蓝白玻璃界面",
-    hook:"串联需求调研、知识库建设、应用编排、效果评测与最终交付，每次配置调整都有可追溯的测试结果。",
-    body:"独立开发；前后端共用一个 Next.js 项目、一次部署的模块化单体架构。下方可点选模块与示例问题走一遍流程，并附真实界面截图。",
-    list:["【前后端分工】浏览器端 React 负责表单、聊天与画布交互，经同源 HTTP 接口请求数据；服务端 Next.js 在 Node.js 中校验权限、执行工作流、调用模型并读写 SQLite；Python 进程按需提取 PDF / DOCX 文本",
+  { id:"platform", chip:"主机+双屏 · AI应用交付台", label:"AI应用交付台 ★", tag:"Dify 验证 · Landbase 交付 · v0.3.0", title:"AI应用交付台 Landbase",
+    sub:"先用 Dify 搭 RAG 客服验证需求，再独立开发交付平台正式交付",
+    hook:"Dify 能快速搭出来，但型号串扰、引用溯源、验收无标准——于是我做了 Landbase，把验证过的应用交付出去。",
+    body:"一个项目两段：重工设备外贸 RAG 客服先在 Dify 里验证需求（参数与条款带引用回答，资料外转人工，20 题评测 20/20）；评测暴露的问题由独立开发的 Landbase 解决——需求调研、知识库、编排、评测、交付一条链，配置调整有可追溯的测试结果。下方可点选模块与示例问题走一遍流程，并附真实界面截图。",
+    list:["【第一段 · Dify 验证】用 Dify 搭重工设备外贸问答助手：混合检索（向量 + 全文）+ Rerank、Top K = 4，设备参数、交易条款、售后 FAQ 统一入库，回答标注出处，无依据不编造、转人工收集询盘；20 题评测 20/20，资料内引用 17/17，资料外 3/3 转人工",
+          "【评测发现的问题】型号参数串扰、引用溯源不稳定、验收没有统一标准——Dify 适合快速验证，正式交付需要可追溯的评测与发布流程",
+          "【第二段 · Landbase 交付】独立开发 AI应用交付台承接交付：按型号分块防串扰、混合检索重排、引用标注与转人工、评测中心复测、发布快照与交付报告；支持将 Dify 中验证的应用导入迁移到 Landbase 正式交付（Dify 验证、Landbase 交付）",
+          "【前后端分工】浏览器端 React 负责表单、聊天与画布交互，经同源 HTTP 接口请求数据；服务端 Next.js 在 Node.js 中校验权限、执行工作流、调用模型并读写 SQLite；Python 进程按需提取 PDF / DOCX 文本",
           "【系统架构】主应用在一个 Node.js 进程内处理页面与 API，外部依赖（模型接口、文档解析）由服务端调用；SQLite 嵌入式数据库，数据保存在本机",
           "【需求到验收】需求调研记录资料来源、典型问题与转人工规则并生成应用草稿；调试时核对检索来源与回答，再用同一组问题复测配置变化；交付发布分享页与报告，结合询盘与用量记录安排下一次调整",
           "【文档分块】按 Markdown 标题切分保留型号边界，默认块长 512 字符、相邻窗口重叠 50 字符，可加标题前缀；服务端计算向量后用事务写入分块，SQLite 触发器同步更新 FTS5 全文索引；入库失败记录原因，单块编辑重算向量",
@@ -961,17 +893,9 @@ var EXHIBITS = [
           "【发布快照与交付报告】发布时保存提示词、流程图与启用分块，后续改草稿不改写旧快照；交付报告比较评测配置与发布配置的指纹，不一致时提醒重新验收；撤销版本后问答与报告两个链接同时失效",
           "【单机架构升级顺序】先验证真实模型（关闭本地降级，核对数字、语种、引用与费用），再测数据规模（每库上限一万块，逐块余弦需测延迟与内存），最后按瓶颈拆分：工作区查询分页、评测移入后台队列，向量扫描成瓶颈后再评估 PostgreSQL + pgvector",
           "【v0.3.0 测试结果】ESLint 代码检查通过；TypeScript 生产构建通过；自动化测试 10/10；浏览器功能回归 4/4；手机响应式布局通过；已同步 GitHub 公开仓库 anduhello/landbase（提交 d9debc2，可直接访问）"],
-    links:[{t:"GitHub 仓库 anduhello/landbase", u:"https://github.com/anduhello/landbase"}],
-    note:"GitHub 仓库已公开，点上方链接可直接查看代码；面试可现场讲解架构。可选录屏测试未运行，公网部署与真实模型调用未在本轮验证。演示资料为虚构示例（华工重机），本地摘录不代表模型生成质量。",
+    links:[{t:"GitHub 仓库 anduhello/landbase", u:"https://github.com/anduhello/landbase"},{t:"Dify RAG 在线演示", u:"https://udify.app/chat/nUboR46RieAsCbM4"}],
+    note:"GitHub 仓库已公开，点上方链接可直接查看代码；面试可现场讲解架构。可选录屏测试未运行，公网部署与真实模型调用未在本轮验证。演示资料为虚构示例（华工重机），本地摘录不代表模型生成质量。Dify 演示链接的模型额度恢复后可实时问答，评测记录可现场提供。",
     labelPos:[2.42,2.12,-3.82], cam:[2.4,2.35,-1.25], tgt:[2.42,1.18,-3.8] },
-  { id:"rag", chip:"双屏 · RAG 助手", label:"RAG 助手", tag:"AI 落地 · 知识库问答", title:"重工设备外贸问答助手",
-    sub:"RAG 知识库 × Dify 聊天流 · 中英双语",
-    hook:"参数与条款带引用回答；资料外问题转人工收集询盘。",
-    body:"面向海外客户询盘场景：设备参数、交易条款、售后 FAQ 统一入库，回答标注出处，无依据时不编造、直接转人工。",
-    list:["混合检索（向量 + 全文）+ Rerank，Top K = 4","评测定位「型号参数串扰」：参数带型号前缀、按型号分块、缩小块长、提示词核对","20 题评测 20/20；资料内引用 17/17，资料外 3/3 转人工"],
-    links:[{t:"打开在线演示", u:"https://udify.app/chat/nUboR46RieAsCbM4"}],
-    note:"演示链接的模型额度恢复后可实时问答；评测记录可现场提供。",
-    labelPos:[-0.35,2.62,-4.05], cam:[-0.3,2.5,-1.15], tgt:[-0.35,1.55,-3.98] },
   { id:"soil", chip:"笔记本 · Pocket Soil", label:"Pocket Soil", tag:"全栈 AI 产品", title:"Pocket Soil 素材苗床",
     sub:"基于 Karakeep 二次开发 · Next.js / TypeScript",
     hook:"多平台收藏导入、AI 打标、计费隔离的个人素材库。",
@@ -1054,15 +978,7 @@ var ROLE_FIT = {
       2
     ],
     "fit": [
-      "模块化单体架构，编排、检索、模型适配与评测模块划分清晰。"
-    ]
-  },
-  "rag": {
-    "rel": [
-      2
-    ],
-    "fit": [
-      "评测集与防幻觉策略（引用标注、资料外转人工）完整。"
+      "评测集与防幻觉策略完整，模块化单体架构划分清晰。"
     ]
   },
   "soil": {
@@ -1141,7 +1057,7 @@ var RESUMES = {
     "jump": [
       [
         "platform",
-        "AI应用交付台"
+        "AI应用交付台（含 RAG）"
       ],
       [
         "soil",
@@ -1161,7 +1077,8 @@ var RESUMES = {
       "【工作经历】2024.8-2024.10 香格里拉嗡嘛措酒店民宿管家",
       "【工作经历】2024.11-2025.12 菏泽水浒好汉城汉服体验馆",
       "【工作经历】2025.8 – 2026.08 张家港玖宏信息科技公司 · IT 技术支持：先用 Dify 搭 RAG 客服验证需求，评测中发现型号串扰、引用溯源、验收无标准三个问题，于是独立开发交付平台解决这个问题，解决了用户的迫切难题，提高了企业合作率。",
-      "【项目经历】项目一：Pocket Soil：将多平台收藏夹集中管理，快捷管理收藏夹，解决信息囤积癖的现代互联网用户；技术上完成了多平台数据抓取、接入API、多用户隔离、点数计费与失败退款。",
+      "【项目经历】项目一：AI应用交付台 Landbase（含重工设备 RAG 客服）：先用 Dify 搭 RAG 客服验证需求，20 题评测 20/20；评测发现型号串扰、引用溯源、验收无标准三个问题，于是独立开发交付平台解决——混合检索重排、引用标注、资料外转人工、评测复测与发布报告，支持 Dify 应用导入迁移正式交付。",
+      "【项目经历】项目二：Pocket Soil：将多平台收藏夹集中管理，快捷管理收藏夹，解决信息囤积癖的现代互联网用户；技术上完成了多平台数据抓取、接入API、多用户隔离、点数计费与失败退款。",
       "【个人优势与技能】1、设计与撰稿：独立运营公众号 1 年：2 万粉丝、商务合作 40+，公众号排版设计制作；CET-4、普通话二甲、C1 驾照"
 ],
     "note": "完整简历 PDF 已备好，联系方式见投递平台或 GitHub 主页；AI应用交付台代码已在 GitHub 公开，可直接访问，其余私有项目可现场展示。"
@@ -2821,7 +2738,7 @@ box(monitor, 1.66, 1.02, 0.07, 0, 1.28, -0.12, M.black);
 var screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.54, 0.9), new THREE.MeshBasicMaterial({ map: screenTex }));
 screenMesh.position.set(0, 1.28, -0.075); monitor.add(screenMesh);
 box(monitor, 0.1, 0.34, 0.07, 0, 0.68, -0.14, M.black);               /* 连接臂 */
-register(monitor, "rag", new THREE.Vector3(-0.35, 2.95, -4.05));
+register(monitor, "platform", new THREE.Vector3(-0.35, 2.95, -4.05));
 /* 键盘、鼠标、数位笔 */
 var kb = box(cabin, 1.08, 0.045, 0.37, -0.35, DY + 0.023, -3.16, std(0xe8e0d0, 0.6), 0.03);
 kb.castShadow = false;
@@ -3233,178 +3150,6 @@ function pixelPrint(path, w, h) {
   var pic = photoPlane(frDef[0], frDef[1], frDef[2], 0.62, 0.62);
   pic.position.z = 0.032; fr.add(pic);
 });
-/* 左墙大黑板：留言黑板，点开可以留言和浏览（本次打开期间可见） */
-var guestMessages = [{ name: "Patty", msg: "欢迎来小屋坐坐，留句话再走吧。" }];
-var chalkCanvas = document.createElement("canvas");
-chalkCanvas.width = 1024; chalkCanvas.height = 640;
-var chalkMode = 0;
-function drawChalk(mode) {
-  var ctx = chalkCanvas.getContext("2d"), w = 1024, h = 640;
-  ctx.fillStyle = "#2a4a3e"; ctx.fillRect(0, 0, w, h);
-  var rnd = mulberry(41);
-  for (var sm = 0; sm < 55; sm++) {
-    var sx3 = rnd() * w, sy3 = rnd() * h, sr = 40 + rnd() * 130;
-    var sg = ctx.createRadialGradient(sx3, sy3, 0, sx3, sy3, sr);
-    sg.addColorStop(0, rnd() < 0.5 ? "rgba(230,242,235,.07)" : "rgba(10,26,20,.12)");
-    sg.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = sg;
-    ctx.beginPath(); ctx.arc(sx3, sy3, sr, 0, 7); ctx.fill();
-  }
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-  function txt(t, x, y, size, col, alpha) {
-    ctx.globalAlpha = alpha == null ? 0.94 : alpha;
-    ctx.fillStyle = col || "rgba(240,246,240,.94)";
-    ctx.font = "800 " + size + "px 'PingFang SC', sans-serif";
-    ctx.fillText(t, x, y); ctx.globalAlpha = 1;
-  }
-  function line(x1, y1, x2, y2, col, lw) {
-    ctx.strokeStyle = col || "rgba(240,246,240,.85)"; ctx.lineWidth = lw || 4;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-  }
-  function chalkFlower(x, y, r, col) {
-    ctx.strokeStyle = col; ctx.lineWidth = 4;
-    for (var i = 0; i < 5; i++) {
-      var a = i * Math.PI * 2 / 5 - Math.PI / 2;
-      ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.72, 0, 7); ctx.stroke();
-    }
-    ctx.fillStyle = "#ffd98a";
-    ctx.beginPath(); ctx.arc(x, y, r * 0.4, 0, 7); ctx.fill();
-    line(x, y + r * 1.4, x, y + r * 3.1, "rgba(160,220,170,.9)", 4);
-  }
-  function chalkSun(x, y, r) {
-    ctx.strokeStyle = "#ffd98a"; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
-    for (var i = 0; i < 8; i++) {
-      var a = i * Math.PI / 4;
-      line(x + Math.cos(a) * r * 1.3, y + Math.sin(a) * r * 1.3,
-           x + Math.cos(a) * r * 1.75, y + Math.sin(a) * r * 1.75, "#ffd98a", 5);
-    }
-    ctx.strokeStyle = "rgba(240,246,240,.9)"; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(x, y + r * 0.12, r * 0.42, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
-    ctx.fillStyle = "rgba(240,246,240,.92)";
-    ctx.beginPath(); ctx.arc(x - r * 0.34, y - r * 0.18, 4.5, 0, 7); ctx.fill();
-    ctx.beginPath(); ctx.arc(x + r * 0.34, y - r * 0.18, 4.5, 0, 7); ctx.fill();
-  }
-  if (mode === 0) {
-    txt("留言黑板", 56, 84, 52);
-    line(56, 106, 300, 102, "#ffd98a", 5);
-    txt("点开黑板，写下你的话 →", 560, 84, 30, "#ffb3c2", 0.92);
-    var shown = guestMessages.slice(0, 4);
-    shown.forEach(function (gm, i) {
-      var y = 178 + i * 112;
-      ctx.strokeStyle = "rgba(240,246,240,.55)"; ctx.lineWidth = 3;
-      rr(ctx, 52, y - 46, 920, 92, 18); ctx.stroke();
-      var name = gm.name.length > 10 ? gm.name.slice(0, 10) + "…" : gm.name;
-      var body = gm.msg.length > 26 ? gm.msg.slice(0, 26) + "…" : gm.msg;
-      txt(name, 82, y - 6, 32, "#ffd98a");
-      txt(body, 82, y + 34, 34);
-    });
-    chalkSun(918, 150, 34);
-    chalkFlower(918, 560, 20, "#ffb3c2");
-  } else if (mode === 1) {
-    txt("Patty's room", 56, 96, 62, "#ffd98a");
-    txt("欢迎来小屋坐坐", 60, 156, 34, null, 0.9);
-    /* 粉笔小屋 */
-    ctx.strokeStyle = "rgba(240,246,240,.92)"; ctx.lineWidth = 6;
-    ctx.strokeRect(150, 330, 300, 210);
-    ctx.beginPath(); ctx.moveTo(122, 336); ctx.lineTo(300, 216); ctx.lineTo(478, 336); ctx.stroke();
-    ctx.strokeRect(262, 428, 76, 112);
-    ctx.strokeStyle = "#ffd98a"; ctx.lineWidth = 5;
-    ctx.strokeRect(182, 372, 56, 56); ctx.strokeRect(366, 372, 56, 56);
-    line(210, 372, 210, 428, "#ffd98a", 4); line(394, 372, 394, 428, "#ffd98a", 4);
-    txt("♥", 288, 318, 40, "#ffb3c2");
-    chalkSun(806, 190, 58);
-    chalkFlower(640, 486, 24, "#ffb3c2");
-    chalkFlower(730, 500, 19, "#ffd98a");
-    chalkFlower(862, 482, 26, "#a8d8ff");
-    txt("留言黑板 · 点开写一句", 566, 576, 30, null, 0.75);
-  } else if (mode === 2) {
-    txt("下午茶菜单", 56, 84, 52);
-    line(56, 106, 360, 102, "#ffb3c2", 5);
-    [["手冲咖啡", "热的"], ["草莓蛋糕", "最后一块"], ["饼干两块", "刚出炉"], ["晒太阳", "免费"]].forEach(function (it, i) {
-      var y = 188 + i * 96;
-      txt("· " + it[0], 64, y, 40);
-      txt(it[1], 430, y, 30, "#ffd98a", 0.92);
-      ctx.strokeStyle = "rgba(240,246,240,.35)"; ctx.lineWidth = 3; ctx.setLineDash([4, 10]);
-      ctx.beginPath(); ctx.moveTo(64, y + 26); ctx.lineTo(560, y + 26); ctx.stroke(); ctx.setLineDash([]);
-    });
-    /* 咖啡杯 */
-    ctx.strokeStyle = "rgba(240,246,240,.92)"; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(700, 300); ctx.lineTo(724, 448);
-    ctx.quadraticCurveTo(728, 478, 762, 478); ctx.lineTo(862, 478);
-    ctx.quadraticCurveTo(896, 478, 900, 448); ctx.lineTo(924, 300); ctx.stroke();
-    line(688, 300, 936, 300, "rgba(240,246,240,.92)", 6);
-    ctx.beginPath(); ctx.arc(950, 386, 42, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
-    txt("♥", 786, 412, 52, "#ffb3c2");
-    ctx.strokeStyle = "rgba(200,230,255,.8)"; ctx.lineWidth = 5;
-    [756, 812, 868].forEach(function (x) {
-      ctx.beginPath(); ctx.moveTo(x, 252);
-      ctx.bezierCurveTo(x - 18, 214, x + 18, 186, x, 146); ctx.stroke();
-    });
-    chalkFlower(150, 548, 18, "#ffb3c2");
-  } else {
-    txt("下雨天歌单", 56, 84, 52, "#a8d8ff");
-    line(56, 106, 360, 102, "#a8d8ff", 5);
-    ["♪  窗边的雨声", "♫  旧唱片一首", "♪  风铃轻响", "♫  键盘敲击声"].forEach(function (t, i) {
-      txt(t, 70, 190 + i * 92, 40);
-    });
-    /* 彩虹 */
-    ["#ff9a8a", "#ffd98a", "#8fe0b8", "#a8d8ff"].forEach(function (col, i) {
-      ctx.strokeStyle = col; ctx.lineWidth = 17; ctx.globalAlpha = 0.88;
-      ctx.beginPath(); ctx.arc(760, 470, 190 - i * 24, Math.PI, 7); ctx.stroke();
-      ctx.globalAlpha = 1;
-    });
-    ctx.fillStyle = "rgba(240,246,240,.92)";
-    [[566, 470], [954, 470]].forEach(function (c) {
-      ctx.beginPath(); ctx.arc(c[0], c[1], 40, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(c[0] + 42, c[1] + 8, 31, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(c[0] - 42, c[1] + 10, 29, 0, 7); ctx.fill();
-    });
-    chalkFlower(742, 300, 24, "#ffd98a");
-  }
-  ctx.fillStyle = "rgba(240,246,240,.5)";
-  for (var dust = 0; dust < 380; dust++) {
-    ctx.globalAlpha = rnd() * 0.32;
-    ctx.fillRect(rnd() * w, rnd() * h, 1.7, 1.7);
-  }
-  ctx.globalAlpha = 1;
-}
-drawChalk(0);
-var chalkTex = new THREE.CanvasTexture(chalkCanvas);
-chalkTex.colorSpace = THREE.SRGBColorSpace;
-chalkTex.anisotropy = MAX_ANISO;
-var boardG = new THREE.Group();
-boardG.position.set(-5.86, 2.18, 2.35);
-boardG.rotation.y = Math.PI / 2;
-wallLeft.add(boardG);
-box(boardG, 2.86, 1.9, 0.07, 0, 0, 0, M.beam);
-var chalkBoard = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.74),
-  new THREE.MeshStandardMaterial({ map: chalkTex, roughness: 0.94 }));
-chalkBoard.position.z = 0.045;
-chalkBoard.receiveShadow = true;
-boardG.add(chalkBoard);
-/* 板上便利贴 */
-[[-1.18, 0.68, 0xf2d06b], [1.22, 0.6, 0xf2e38a], [1.14, -0.66, 0xe8a0a8], [-1.22, -0.6, 0xf2d06b]].forEach(function (n) {
-  var note2 = box(boardG, 0.24, 0.24, 0.014, n[0], n[1], 0.055, std(n[2], 0.95));
-  note2.rotation.z = (Math.random() - 0.5) * 0.18;
-  note2.castShadow = false;
-});
-/* 粉笔槽、粉笔与板擦 */
-box(boardG, 2.86, 0.05, 0.16, 0, -0.99, 0.08, M.beam);
-var chalkStick = cyl(boardG, 0.016, 0.016, 0.16, -0.7, -0.945, 0.09, M.cream, 8);
-chalkStick.rotation.z = Math.PI / 2;
-var chalkStick2 = cyl(boardG, 0.016, 0.016, 0.11, -0.42, -0.945, 0.11, std(0xf2d06b, 0.9), 8);
-chalkStick2.rotation.z = Math.PI / 2; chalkStick2.rotation.y = 0.3;
-box(boardG, 0.3, 0.055, 0.1, 0.85, -0.94, 0.08, std(0x5d4a34, 0.9));
-box(boardG, 0.3, 0.03, 0.1, 0.85, -0.982, 0.08, std(0x3a3a3a, 0.98));
-/* 黑板边角像素贴纸（Cute Fantasy 免费版）：盆栽花 + 蘑菇 */
-var flowerSticker = pixelPrint("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAABwCAYAAABLjbMfAAABqElEQVR4nO2bPytGYRjGn6M3n0EZlEGITZnxEd7FwCJ2m5JZ2exkYbD4CJgMyvDWK/8GRZHPYOEb3Je6e9T19Put9/M85/y6hqtzTqcrSXZnFn6i+f7jXVdzv2Iks9kBBN1B0B0E3empBaqn9lb78QHnpep+1ZPNJ4igOwi6g6A7sgezqJ57v7mtev3mE0TQHQTdQdCd6j1Yu+cUzSeIoDsIuoOgO6lvb6Xo96ZZ+D4oQNAdBN1B0J1uam051WMvZ1dhT6nzs/sVzSeIoDsIuoOgO/K96Gx/XKyIe6r2/oeLj3DefIIIuoOgOwi601scfIYL1Nc93XMxY/Oj4Vz1nLr/5hNE0B0E3UHQHfk8mO1J1XNfw+/U9RXNJ4igOwi6g6A7sgcPtpfC+c7hdXzAIB5PiOtvrEyG85PL13DefIIIuoOgOwi6k/5vQvWk4nn4lr2FkOYTRNAdBN1B0J2ulLIZLVifmz6K5qoHsz2nnvdO75+2onnzCSLoDoLuIOiO7EGF6sksqucUzSeIoDsIuoOgO3/5Rz3Vk//AcTRsPkEE3UHQHQTd+QVVvlcSWXYo+QAAAABJRU5ErkJggg==", 0.2, 0.4);
-flowerSticker.position.set(1.26, -0.68, 0.062);
-boardG.add(flowerSticker);
-var mushroomSticker = pixelPrint("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABOklEQVR4nO2bwQ0BQRhGZ9CBKwVI9qgMDUjEiSYUIE4a4CQSDSjDcRMHR5s40YHQgOyPf9eLzPeuY9bLy5/MRFYMTma9/sP7DA/z4yF69jeqEvlXFIAWoFEAWoBGAWgBmpb1AeucH3c71dl8R6mfdU9IfgIUgBagUQBagEYBaAGa6D3n26Nh6fp1u/vcqkI256J0PfkJUABagEYBaAEaBaAFaMzfAyy857x1jzgtlq7nWyQ/AQpAC9AoAC1AowC0AI15D7gVl1oFbjWf8xbJT4AC0AI0CkAL0CgALUBjvmPnfQ9wEJue7WH/uLv26/0AAwWgBWgUgBagUQBagCaGECZ1fkGe5yvP/izLplW5vCL5CVAAWoBGAWgBGgWgBWje+c9drfeEH7AuW0x+AhSAFqBRAFqARgFoAZonX5soACAZxuEAAAAASUVORK5CYII=", 0.22, 0.22);
-mushroomSticker.position.set(-1.28, -0.78, 0.062);
-boardG.add(mushroomSticker);
-register(boardG, "__boardlife", null);
 var clockG = new THREE.Group(); clockG.position.set(-5.88, 3.1, -2.9); clockG.rotation.y = Math.PI / 2; wallLeft.add(clockG);
 var clockRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 10, 30), M.beam);
 clockRing.castShadow = true; clockG.add(clockRing);
@@ -4706,7 +4451,6 @@ function playLifeSound(id) {
   else if (id === "__mug" || id === "__teapot") cutePop(0, 620);
   else if (id === "__window") musicBox([1047, 880, 784], 0.09, 0.04);
   else if (id === "__deskclock") musicBox([1319, 1568], 0.13, 0.045);
-  else if (id === "__boardlife") { noiseBurst(0, 0.14, 0.025, 2800); cutePop(0.1, 920); }
   else if (id === "__lamp" || id === "__floorlamp") cutePop(0, 990);
   else if (id === "__chair") tone(392, 0, 0.45, "sine", 0.04, 784);
   else if (id === "__door") { cutePop(0, 520); tone(392, 0.09, 0.22, "sine", 0.04, 330); }
@@ -4763,7 +4507,6 @@ var LIFE_INFO = {
   __armchair: { name: "扶手椅", burst: ["heart", 0xe8a0a8], msgs: ["陷进椅子里，毯子盖好，完美。", "这是全屋最适合发呆的位置。"] },
   __floorlamp: { name: "落地灯", burst: ["sparkle", 0xffc94d], msgs: [] },
   __deskclock: { name: "小闹钟", burst: ["sparkle", 0xffd98a], msgs: ["叮——时间过得比想象中快。", "闹钟说：该起来活动一下了。"] },
-  __boardlife: { name: "留言黑板", burst: ["star", 0xffffff], msgs: ["留言黑板打开啦，写一句吧。"] },
   __drawer: { name: "抽屉", burst: ["sparkle", 0xd9a441], msgs: [] },
   __lamp: { name: "台灯", burst: ["sparkle", 0xffd98a], msgs: [] },
   __door: { name: "门", burst: ["sparkle", 0xd9a05b], msgs: ["门开了，外面是林子，风里有松针味。", "门关上了，屋里暖暖的。"] },
@@ -4794,7 +4537,7 @@ function updateLifeBtn() {
 document.getElementById("lifeBtn").addEventListener("click", function () {
   showToast(discoveredCount >= LIFE_TOTAL
     ? "生活小物全部发现啦，这个家被你摸透了。"
-    : "已发现 " + discoveredCount + "/" + LIFE_TOTAL + " 件 · 留言黑板、抽屉、耳机、乌鸦、臭臭……到处都能戳一戳");
+    : "已发现 " + discoveredCount + "/" + LIFE_TOTAL + " 件 · 抽屉、耳机、乌鸦、臭臭……到处都能戳一戳");
 });
 updateLifeBtn();
 
@@ -4821,8 +4564,6 @@ function handleLife(id, point, hitObject) {
   } else if (id === "__window") {
     blindsRaised = !blindsRaised;
     msg = blindsRaised ? "百叶窗升起来了，湖面和松林都进来了。" : "百叶窗放下，光线变得柔柔的。";
-  } else if (id === "__boardlife") {
-    openGuestbook();
   } else if (id === "__drawer") {
     var anc = hitObject, drawer = null;
     while (anc) { if (anc.userData && anc.userData.drawerRef) { drawer = anc.userData.drawerRef; break; } anc = anc.parent; }
@@ -5103,7 +4844,7 @@ if(deskBtn) deskBtn.addEventListener("click", goDesk);
 
 /* 弹窗标签像素图标（书本 UI 包 + Cute Fantasy 羽毛） */
 var EXHIBIT_ICONS = {
-  platform: "✦", rag: "❝", soil: "❀", wordflow: "☰", camera: "◎",
+  platform: "✦", soil: "❀", wordflow: "☰", camera: "◎",
   posture: "≈", kokoro: "♠", map: "✚", resume: "▤", wechat: "✿"
 };
 
@@ -5403,7 +5144,6 @@ function updateHint() {
     "<span>" + WEATHERS[ambience.weather].name + "天</span>";
   wb.title = "天气：" + WEATHERS[ambience.weather].name + "（点一下换天气）";
   wb.setAttribute("aria-label", wb.title);
-  document.getElementById("guestBtn").innerHTML = ICONS.board + "<span>留言</span>";
 }
 function setWeather(w) {
   ambience.weather = w;
@@ -5438,59 +5178,6 @@ document.getElementById("periodBtn").addEventListener("click", function () {
   updateHint();
   cutePop(0, 760);
   showToast("小屋时段：" + ambience.period.name);
-});
-/* 留言黑板：浏览 + 留言，写好同步到 3D 黑板（本次打开期间可见） */
-function renderGuestbook() {
-  var list = document.getElementById("guestList");
-  list.innerHTML = "";
-  guestMessages.forEach(function (gm) {
-    var note = document.createElement("div");
-    note.className = "guest-note";
-    var who = document.createElement("b");
-    who.textContent = gm.name;
-    note.appendChild(who);
-    note.appendChild(document.createTextNode(gm.msg));
-    list.appendChild(note);
-  });
-}
-function openGuestbook() {
-  closePanel();
-  renderGuestbook();
-  document.getElementById("guestbook").classList.add("open");
-}
-function closeGuestbook() {
-  document.getElementById("guestbook").classList.remove("open");
-}
-document.getElementById("guestBtn").addEventListener("click", function () {
-  cutePop(0, 920); openGuestbook();
-});
-document.getElementById("guestClose").addEventListener("click", closeGuestbook);
-document.getElementById("guestbook").addEventListener("click", function (e) {
-  if (e.target === this) closeGuestbook();
-});
-document.addEventListener("keydown", function (ev) {
-  if (ev.key === "Escape") closeGuestbook();
-});
-document.getElementById("guestChalkBtn").addEventListener("click", function () {
-  chalkMode = (chalkMode + 1) % 4;
-  drawChalk(chalkMode);
-  chalkTex.needsUpdate = true;
-  cutePop(0, 840);
-  showToast(chalkMode === 0 ? "黑板回到留言页了" : "黑板换了一幅粉笔画，留言还在板子里");
-});
-document.getElementById("guestForm").addEventListener("submit", function (e) {
-  e.preventDefault();
-  var name = document.getElementById("guestName").value.trim() || "一位访客";
-  var msg = document.getElementById("guestMsg").value.trim();
-  if (!msg) { showToast("先写一句话再贴上去吧"); return; }
-  guestMessages.unshift({ name: name, msg: msg });
-  document.getElementById("guestMsg").value = "";
-  chalkMode = 0;
-  drawChalk(0);
-  chalkTex.needsUpdate = true;
-  renderGuestbook();
-  cutePop(0, 1040);
-  showToast("留言贴到黑板上啦，谢谢你来小屋");
 });
 var daySky = new THREE.Color(0xa9cde6), nightSky = new THREE.Color(0x14203a);
 var greySky = new THREE.Color(0x9db4c0);
@@ -5800,13 +5487,13 @@ var DLG_CHOICE_EXPR = { play: "wink", bye: "smile" };
 var DIALOGUE = {
   start: [
     "你好呀，我是 Patty。欢迎来小屋坐坐——这是我给自己搭的作品集。",
-    "书桌上是主要作品：RAG 助手、AI应用交付台、Pocket Soil，点标签就能细看。",
+    "书桌上是主要作品：AI应用交付台（含 RAG 客服）、Pocket Soil，点标签就能细看。",
     "我的路线有点绕，宣传部、民宿、跟拍都干过，现在做 AI 应用实施——绕是绕了点，每段都用得上。",
     "现在人在上海，随时到岗。简历在速写本里，三个方向都有。",
-    "剩下的小物件是戳着玩的，乌鸦、黑板、抽屉都可以点。慢慢逛，不用拘束。"
+    "剩下的小物件是戳着玩的，乌鸦、抽屉都可以点。慢慢逛，不用拘束。"
   ],
   play: [
-    "好，那你慢慢逛。右上角能换时段和天气，黑板上可以留一句话。",
+    "好，那你慢慢逛。右上角能换时段和天气。",
     "毛毡板上的照片能拖，臭臭在地毯上，点它会换姿势。",
     "逛累了再回来找我。"
   ],
