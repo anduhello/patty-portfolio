@@ -318,15 +318,14 @@
   }
   .demo-box h3 { margin:0 0 5px; font-size:16.5px; color:#175a9e; }
   .demo-box .demo-sub { margin:0 0 12px; font-size:13px; line-height:1.7; color:#476b8f; }
-  .demo-tabs,.demo-qs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:11px; }
-  .demo-tabs button,.demo-qs button {
+  .demo-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:11px; }
+  .demo-tabs button {
     appearance:none; cursor:pointer; min-height:46px; padding:10px 14px; border-radius:999px;
     font-size:13.5px; font-weight:800; line-height:1.35; transition:transform .15s;
   }
-  .demo-tabs button:hover,.demo-qs button:hover { transform:translateY(-2px); }
+  .demo-tabs button:hover { transform:translateY(-2px); }
   .demo-tabs button { background:rgba(255,255,255,.62); color:#2c5a86; border:1px solid rgba(255,255,255,.95); box-shadow:0 3px 0 rgba(70,120,170,.22); }
   .demo-tabs button.active { background:linear-gradient(160deg,#3f8fd2,#2470b8); color:#fff; border-color:#bcdcf7; box-shadow:0 4px 0 #185a94; }
-  .demo-qs button { background:rgba(255,255,255,.92); color:#24507c; border:1px solid rgba(255,255,255,.95); text-align:left; box-shadow:0 4px 0 rgba(70,120,170,.28); }
   .demo-out { background:rgba(255,255,255,.82); color:#24425f; border:1px solid rgba(255,255,255,.95); border-radius:18px; padding:14px 16px; font-size:14.5px; line-height:1.82; min-height:104px; box-shadow:inset 0 1px 0 rgba(255,255,255,.9); }
   .demo-out .steps { margin:0 0 9px; padding:0; list-style:none; }
   .demo-out .steps li { padding:3px 0 3px 23px; position:relative; }
@@ -875,26 +874,12 @@ var EXHIBITS = [
   { id:"platform", chip:"主机+双屏 · AI应用交付台", label:"AI应用交付台 ★", tag:"Dify 验证 · Landbase 交付 · v0.3.0", title:"AI应用交付台 Landbase",
     sub:"先用 Dify 搭 RAG 客服验证需求，再独立开发交付平台正式交付",
     hook:"Dify 能快速搭出来，但型号串扰、引用溯源、验收无标准——于是我做了 Landbase，把验证过的应用交付出去。",
-    body:"项目一：AI应用交付台 Landbase（含重工设备 RAG 客服）：先用 Dify 搭 RAG 客服验证需求，评测发现型号串扰、引用溯源、验收无标准三个问题，于是独立开发交付平台解决，并支持 Dify 应用导入迁移正式交付。下方可点选模块与示例问题走一遍流程，并附真实界面截图。",
-    list:["【第一段 · Dify 验证】用 Dify 搭重工设备外贸问答助手：混合检索（向量 + 全文）+ Rerank、Top K = 4，设备参数、交易条款、售后 FAQ 统一入库，回答标注出处，无依据不编造、转人工收集询盘；20 题评测 20/20，资料内引用 17/17，资料外 3/3 转人工",
-          "【评测发现的问题】型号参数串扰、引用溯源不稳定、验收没有统一标准——Dify 适合快速验证，正式交付需要可追溯的评测与发布流程",
-          "【第二段 · Landbase 交付】独立开发 AI应用交付台承接交付：按型号分块防串扰、混合检索重排、引用标注与转人工、评测中心复测、发布快照与交付报告；支持将 Dify 中验证的应用导入迁移到 Landbase 正式交付（Dify 验证、Landbase 交付）",
-          "【前后端分工】浏览器端 React 负责表单、聊天与画布交互，经同源 HTTP 接口请求数据；服务端 Next.js 在 Node.js 中校验权限、执行工作流、调用模型并读写 SQLite；Python 进程按需提取 PDF / DOCX 文本",
-          "【系统架构】主应用在一个 Node.js 进程内处理页面与 API，外部依赖（模型接口、文档解析）由服务端调用；SQLite 嵌入式数据库，数据保存在本机",
-          "【需求到验收】需求调研记录资料来源、典型问题与转人工规则并生成应用草稿；调试时核对检索来源与回答，再用同一组问题复测配置变化；交付发布分享页与报告，结合询盘与用量记录安排下一次调整",
-          "【文档分块】按 Markdown 标题切分保留型号边界，默认块长 512 字符、相邻窗口重叠 50 字符，可加标题前缀；服务端计算向量后用事务写入分块，SQLite 触发器同步更新 FTS5 全文索引；入库失败记录原因，单块编辑重算向量",
-          "【问答接口链路】聊天组件 POST /api（op / app / q），分享页用 token 标识发布版本；服务端按登录用户或分享令牌校验访问，执行引擎检索知识库后按证据是否充分选择回答或转人工，并记录各节点输入输出；结果经 SSE 增量回传，结束时返回引用与转接状态并保存问答记录",
-          "【混合检索重排】FTS5 用 BM25 匹配原文，应用层计算向量余弦相似度，两路分数分别归一化；向量 / 全文 / 词项覆盖权重 0.45 / 0.25 / 0.30，型号匹配另加 2 分——HJ-600 排名第一，HJ-400 因型号不符被过滤，不会串扰到首位",
-          "【工作流回答 / 转人工】React Flow 管理节点与连线，服务端执行有向无环图：执行前检查唯一入口、连线数量与环路，按拓扑顺序执行；命中资料走回答分支并以来源序号标注引用，证据不足转人工并展示询盘表单，轨迹记录实际走过的节点",
-          "【本地摘录 vs 模型生成】当前演示用本地摘录，返回第一条合格分块的原文与引用；模型适配器支持 OpenAI 兼容流式接口，将候选资料与问题填入提示词并解析引用序号；主模型未输出时可切换备用模型，已输出后失败则提示中断；每次生成记录模型、用量、耗时与状态",
-          "【SQLite 17 张表】17 张业务表按用户、知识库与应用建立关联，FTS5 虚表负责全文检索：users / sessions 管账号会话，documents 记解析状态，chunks 保存来源、向量与启用状态，releases 保存发布快照与报告摘要，问答链接与报告链接使用不同令牌",
-          "【修复案例】检索命中但答案错了：首个候选标题含 HJ-400，旧摘录逻辑却删掉标题、正文不含型号；修复为保留标题文字、仅移除 Markdown 标记，v1 通过数从 19/20 提升到 20/20",
-          "【负向对照】主动禁用 HJ-600 知识分块做负向测试：规则通过数 20/20 降至 19/20（95%），命中与引用从 17/17 降至 16/17，资料外 3 题仍全部正确转人工——截图中的 95% 正是这次故意禁用分块的真实结果，用来展示评测中心发现问题的能力",
-          "【发布快照与交付报告】发布时保存提示词、流程图与启用分块，后续改草稿不改写旧快照；交付报告比较评测配置与发布配置的指纹，不一致时提醒重新验收；撤销版本后问答与报告两个链接同时失效",
-          "【单机架构升级顺序】先验证真实模型（关闭本地降级，核对数字、语种、引用与费用），再测数据规模（每库上限一万块，逐块余弦需测延迟与内存），最后按瓶颈拆分：工作区查询分页、评测移入后台队列，向量扫描成瓶颈后再评估 PostgreSQL + pgvector",
-          "【v0.3.0 测试结果】ESLint 代码检查通过；TypeScript 生产构建通过；自动化测试 10/10；浏览器功能回归 4/4；手机响应式布局通过；已同步 GitHub 公开仓库 anduhello/landbase（提交 d9debc2，可直接访问）"],
+    body:"项目一：AI应用交付台 Landbase（含重工设备 RAG 客服）：先用 Dify 搭 RAG 客服验证需求，评测发现型号串扰、引用溯源、验收无标准三个问题，于是独立开发交付平台解决，并支持 Dify 应用导入迁移正式交付。下方是使用流程演示与真实界面截图，点模块标签可看功能说明。",
+    list:["【评测结果】20 题评测 20/20：资料内引用 17/17，资料外 3/3 转人工",
+          "【平台能力】需求调研 → 知识库 → 工作流编排 → 评测复测 → 发布快照与交付报告；支持 Dify 应用导入迁移",
+          "【技术栈】React / Next.js / TypeScript、SQLite + FTS5 + 向量混合检索、React Flow、Python 文档解析"],
     links:[{t:"GitHub 仓库 anduhello/landbase", u:"https://github.com/anduhello/landbase"},{t:"Dify RAG 在线演示", u:"https://udify.app/chat/nUboR46RieAsCbM4"}],
-    note:"GitHub 仓库已公开，点上方链接可直接查看代码；面试可现场讲解架构。可选录屏测试未运行，公网部署与真实模型调用未在本轮验证。演示资料为虚构示例（华工重机），本地摘录不代表模型生成质量。Dify 演示链接的模型额度恢复后可实时问答，评测记录可现场提供。",
+    note:"演示资料为虚构示例（华工重机）；GitHub 仓库已公开，面试可现场讲解架构。Dify 演示链接额度恢复后可实时问答。",
     labelPos:[2.42,2.12,-3.82], cam:[2.4,2.35,-1.25], tgt:[2.42,1.18,-3.8] },
   { id:"soil", chip:"笔记本 · Pocket Soil", label:"Pocket Soil", tag:"全栈 AI 产品", title:"Pocket Soil 素材苗床",
     sub:"基于 Karakeep 二次开发 · Next.js / TypeScript",
@@ -4853,17 +4838,6 @@ var DEMO_MODULES = {
   flow: { t:"工作流", d:"React Flow 管理节点与连线，服务端执行有向无环图：执行前检查唯一入口、连线数量与环路，按拓扑顺序执行；命中资料回答并标注引用，证据不足转人工，轨迹记录实际走过的节点。" },
   model: { t:"模型适配", d:"当前演示用本地摘录（返回合格分块原文与引用）；模型适配器支持 OpenAI 兼容流式接口，SSE 增量回传并解析引用序号，主模型未输出时可切备用模型，每次生成记录模型、用量、耗时与状态。" }
 };
-var DEMO_QS = [
-  { q:"示例：HX-200 的额定载荷是多少？",
-    steps:["意图路由：产品参数问答，进入知识库检索","混合检索 Top K=4，命中 HX-200 参数分块（带型号前缀）","Rerank 后生成回答，并核对型号一致"],
-    out:"HX-200 额定载荷为示例值 20 吨。", cite:"引用：示例资料《HX-200 参数表》第 2 节（虚构演示数据）", verdict:"带出处回答，可验收" },
-  { q:"示例：付款与交货条款怎么约定？",
-    steps:["意图路由：交易条款问答","检索命中条款分块，排除其他型号参数干扰","生成中英双语答复并标注出处"],
-    out:"按示例条款：签约后分阶段付款，交货期以订单确认为准。", cite:"引用：示例资料《交易条款》第 1 节（虚构演示数据）", verdict:"条款类问题同样带引用" },
-  { q:"示例：能给一个资料里没有的折扣吗？",
-    steps:["意图路由：商务谈判，知识库无对应依据","检索置信度不足，触发防幻觉策略","不编造承诺，转人工并收集询盘信息"],
-    out:"这个问题资料里没有依据，我先帮您转给销售同事跟进。", cite:"无引用：宁可转人工，不编造价格与折扣", verdict:"资料外 3/3 正确转人工（实测）" }
-];
 function buildPlatformDemo(el) {
   el.innerHTML =
     '<div class="demo-box">' +
@@ -4871,9 +4845,8 @@ function buildPlatformDemo(el) {
     '<img src="' + __A.a1 + '" width="900" height="791" alt="AI应用交付台使用流程动图演示：依次展示工作台看实施进度、工作流编排问答、评测中心 20 题验证效果、交付报告汇总验收四步操作"></a>' +
     '<figcaption><b>使用流程演示</b>：工作台看实施进度 → 工作流编排问答 → 评测中心 20 题验证效果 → 交付报告汇总验收，动图自动循环，点图可放大。</figcaption></figure>' +
     '<h3>AI应用交付台 v0.3.0 · 点一点试试</h3>' +
-    '<p class="demo-sub">蓝白玻璃界面、分组侧边栏；下方示例问题为虚构演示资料。平台为本地演示，未商业化部署；再往下是产品真实界面截图，点图可放大。</p>' +
+    '<p class="demo-sub">点模块标签看功能说明；平台为本地演示，未商业化部署。下方是产品真实界面截图，点图可放大。</p>' +
     '<div class="demo-tabs" role="tablist"></div>' +
-    '<div class="demo-qs"></div>' +
     '<div class="demo-out" aria-live="polite"></div>' +
     '<div class="demo-tests" aria-label="v0.3.0 测试结果">' +
     '<span>✓ ESLint 通过</span><span>✓ TypeScript 生产构建通过</span>' +
@@ -4895,33 +4868,19 @@ function buildPlatformDemo(el) {
     '<figcaption><b>交付报告</b>：发布快照固定版本与启用分块，报告汇总最近一次评测、用量费用与转人工方式，可导出 Markdown 或打印为 PDF。</figcaption></figure>' +
     '</div></div>';
   var tabs = el.querySelector(".demo-tabs");
-  var qs = el.querySelector(".demo-qs");
   var out = el.querySelector(".demo-out");
   function showModule(key) {
     tabs.querySelectorAll("button").forEach(function (b) {
       b.classList.toggle("active", b.dataset.k === key);
     });
     var m = DEMO_MODULES[key];
-    out.innerHTML = "<b>" + m.t + "模块</b><br>" + m.d +
-      '<br><span class="cite">再点下面任意一个示例问题，看完整工作流。</span>';
+    out.innerHTML = "<b>" + m.t + "模块</b><br>" + m.d;
   }
   Object.keys(DEMO_MODULES).forEach(function (key) {
     var b = document.createElement("button");
     b.type = "button"; b.dataset.k = key; b.textContent = DEMO_MODULES[key].t;
     b.addEventListener("click", function () { showModule(key); });
     tabs.appendChild(b);
-  });
-  DEMO_QS.forEach(function (item) {
-    var b = document.createElement("button");
-    b.type = "button"; b.textContent = item.q;
-    b.addEventListener("click", function () {
-      out.innerHTML =
-        '<ul class="steps">' + item.steps.map(function (st) { return "<li>" + st + "</li>"; }).join("") + "</ul>" +
-        "<div>" + item.out + "</div>" +
-        '<div class="cite">' + item.cite + "</div>" +
-        '<div class="verdict">' + item.verdict + "</div>";
-    });
-    qs.appendChild(b);
   });
   showModule("nodes");
 }
