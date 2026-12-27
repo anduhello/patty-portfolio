@@ -3749,22 +3749,6 @@ sunPatch.rotation.set(-Math.PI / 2, 0, 0.1);
 sunPatch.position.set(-4.45, FY + 0.012, 0.55);
 sunPatch.renderOrder = 2;
 cabin.add(sunPatch);
-/* 地毯上的下午茶盘：托盘 + 两只杯子 + 摊开的书，坐在坐垫边伸手就够得着 */
-(function teaTray() {
-  var g = new THREE.Group(); g.position.set(1.2, RUG_Y, 1.5); g.rotation.y = -0.28; cabin.add(g);
-  box(g, 0.78, 0.045, 0.52, 0, 0.023, 0, std(0x9c7147, 0.85, 0, darkWoodTex));
-  box(g, 0.78, 0.05, 0.035, 0, 0.055, -0.245, M.beam);
-  box(g, 0.78, 0.05, 0.035, 0, 0.055, 0.245, M.beam);
-  [[-0.24, -0.12, 0xf26d5b], [-0.24, 0.13, 0x7fc8c0]].forEach(function (cp) {
-    cyl(g, 0.085, 0.085, 0.014, cp[0], 0.053, cp[1], M.cream, 18).castShadow = false;
-    cyl(g, 0.058, 0.045, 0.07, cp[0], 0.095, cp[1], std(cp[2], 0.4), 16);
-    cyl(g, 0.05, 0.05, 0.01, cp[0], 0.126, cp[1], std(0x8a5a34, 0.45), 16).castShadow = false;
-  });
-  var bkL = box(g, 0.24, 0.018, 0.34, 0.13, 0.06, 0, M.paper); bkL.rotation.z = 0.06;
-  var bkR = box(g, 0.24, 0.018, 0.34, 0.36, 0.06, 0, M.paper); bkR.rotation.z = -0.06;
-  box(g, 0.5, 0.012, 0.36, 0.245, 0.048, 0, std(0x3e5f7a, 0.9)).castShadow = false;
-  contactShadow(1.2, 1.5, 1.15, 0.85, 0.2, RUG_Y + 0.006);
-})();
 /* 地毯右侧的臭臭：Patty 的宠物猫，黑毛红毛衣大耳朵；点一下换个形态（坐→眨眼→趴着休息）。
    三个形态各是一个 meshopt 压缩的 glb，以 base64 内嵌在下方 JS 里，加载时 atob 解码后
    GLTFLoader.parse——不依赖任何外部相对路径 fetch，主站预览、导出单文件、三隔离站都能看到。
