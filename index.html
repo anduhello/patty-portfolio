@@ -573,14 +573,14 @@
 @keyframes rhSpin{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
 #rotateHint p{font-size:17px;line-height:1.6;margin:14px 0}
 #rotateHint button{font-size:16px;padding:12px 26px;border-radius:999px;border:0;background:#f26d5b;color:#fff;cursor:pointer}
-@media (orientation:portrait) and (max-width:820px){#rotateHint.show{display:flex}}
+@media (orientation:portrait) and (max-width:600px) and (hover:none) and (pointer:coarse){#rotateHint.show{display:flex}}
 </style>
 </head>
 <body>
 <div id="rotateHint" role="dialog" aria-label="横屏提示"><div class="rh-box"><span class="rh-arrow">⟳</span><p>小屋横屏看更舒服<br>请把手机转过来 ⟶</p><button id="rotateGo" type="button">横屏进入</button><p style="font-size:13px;opacity:.75">转不过来也可以点按钮继续</p></div></div>
 <script>
-(function(){var h=document.getElementById('rotateHint');function check(){if(window.innerHeight>window.innerWidth&&window.innerWidth<=820){h.classList.add('show')}else{h.classList.remove('show')}}check();window.addEventListener('resize',check);window.addEventListener('orientationchange',check);
-document.getElementById('rotateGo').addEventListener('click',function(){h.classList.remove('show');
+(function(){var h=document.getElementById('rotateHint');var dismissed=false;function check(){var isPortraitPhone=window.matchMedia('(orientation: portrait) and (max-width: 600px) and (hover: none) and (pointer: coarse)').matches;if(!dismissed&&isPortraitPhone){h.classList.add('show')}else{h.classList.remove('show')}}check();window.addEventListener('resize',check);window.addEventListener('orientationchange',check);
+document.getElementById('rotateGo').addEventListener('click',function(){dismissed=true;h.classList.remove('show');
 try{var el=document.documentElement;var p=el.requestFullscreen&&el.requestFullscreen();if(p&&p.then){p.then(function(){if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){})}}).catch(function(){})}}catch(e){}});})();
 </script>
 
